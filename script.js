@@ -1,3 +1,34 @@
+const spotModalOverlay = document.getElementById('spotModalOverlay');
+const spotModalClose = document.getElementById('spotModalClose');
+const spotModalTitle = document.getElementById('spotModalTitle');
+const spotModalBody = document.getElementById('spotModalBody');
+
+const SPOT_INFO = {
+    shuri: {
+        title: 'Shuri Castle 首里城',
+        description: 'Shuri Castle is a UNESCO World Heritage site and was the palace of the Ryukyu Kingdom.'
+    },
+    churaumi: {
+        title: 'Churaumi Aquarium 美ら海水族館',
+        description: 'Okinawa Churaumi Aquarium is part of the Ocean Expo Park and is one of the largest aquariums in the world.'
+    },
+    american_village: {
+        title: 'American Village アメリカンビレッジ',
+        description: 'Mihama American Village is a large entertainment complex located in Chatan.'
+    }
+};
+
+function showspotinfo(spotStart) {
+    const info = SPOT_INFO[spotStart] || { title: 'Spot', description: 'More information coming soon!' };
+    spotModalTitle.textContent = info.title;
+    spotModalBody.textContent = info.description;
+    spotModalOverlay.classList.add('open');
+}
+
+function closeSpotModal() {
+    spotModalOverlay.classList.remove('open');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     // Menu Toggle Logic
     const menuBtn = document.querySelector('.menu-btn');
@@ -31,23 +62,21 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
-});
 
-// Show Spot Info Function
-function showspotinfo(spotStart) {
-    let message = "";
-    switch(spotStart) {
-        case 'shuri':
-            message = "Shuri Castle is a UNESCO World Heritage site and was the palace of the Ryukyu Kingdom.";
-            break;
-        case 'churaumi':
-            message = "Okinawa Churaumi Aquarium is part of the Ocean Expo Park and is one of the largest aquariums in the world.";
-            break;
-        case 'american_village':
-            message = "Mihama American Village is a large entertainment complex located in Chatan.";
-            break;
-        default:
-            message = "More information coming soon!";
+    // Spot modal: close button and overlay click
+    if (spotModalClose) {
+        spotModalClose.addEventListener('click', closeSpotModal);
     }
-    alert(message);
-}
+    if (spotModalOverlay) {
+        spotModalOverlay.addEventListener('click', (e) => {
+            if (e.target === spotModalOverlay) closeSpotModal();
+        });
+    }
+
+    // Close modal on Escape
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && spotModalOverlay && spotModalOverlay.classList.contains('open')) {
+            closeSpotModal();
+        }
+    });
+});

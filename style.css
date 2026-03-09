@@ -292,6 +292,65 @@ header.top-new {
     color: white;
 }
 
+/* Spot information modal */
+.spot-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    transition: opacity 0.2s ease;
+}
+
+.spot-modal-overlay.open {
+    display: flex;
+}
+
+.spot-modal {
+    position: relative;
+    max-width: 480px;
+    width: 100%;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.spot-modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    line-height: 1;
+    color: #666;
+    cursor: pointer;
+    padding: 0.25rem;
+    transition: color 0.2s;
+}
+
+.spot-modal-close:hover {
+    color: #00aaff;
+}
+
+.spot-modal-title {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    padding-right: 2rem;
+    color: #333;
+}
+
+.spot-modal-body {
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.6;
+    margin: 0;
+}
+
 /* Animations (Simple Fade In) */
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(20px); }
