@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Okinawa Tourist Spots</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="top-new">
+        <div class="nav-logo">
+            okinawa
+        </div>
+        <div class="nav-actions">
+            <a href="" class="nav-cta">
+                INQUIRY
+            </a>
+            <button class="menu-btn">
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+    <nav class="mobile-menu">
+        <button class="mobile-menu-close">
+            &times;
+        </button>
+        <ul>
+            <li><a href="#home">home</a></li>
+            <li><a href="#recommend">recommend</a></li>
+            <li><a href="#info">seasons</a></li>
+            <li><a href="#contact">contact</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section id="home" class="hero hero-visual">
+            <div class="hero-frame">
+                <div class="hero-image-layer"></div>
+                <div class="hero-content">
+                    <h2 class="hero-kicker">
+                        DISCOVER
+                    </h2>
+                    <p class="hero-title">
+                        okinawa
+                    </p>
+                    <span class="hero-sub">
+                        in Japan
+                    </span>
+                </div>
+            </div>
+            <div class="scroll-inducator">
+                <span>
+                    SCROLL
+                </span>
+                <span class="scroll-line">
+
+                </span>
+            </div>
+        </section>
+        <section id="recommend" class="recommend-section">
+            <div class="container">
+                <h2 class="section-title">
+                    Recommended Spots in Okinawa
+                </h2>
+                <div class="spots-grid scroll-reveal">
+                    <article class="spot-card">
+                        <div class="spot-image">
+                            <!-- Using existing image for Shuri Castle -->
+                            <img src="images/shuri_castle.jpg" alt="Shuri Castle">
+                        </div>
+                        <div class="spot-content">
+                            <h3>
+                                Shuri Castle
+                                <span>首里城</span>
+                            </h3>
+                            <p>
+                                A historic Ryukyu castle ruin with an impressive vermillion main hall.
+                            </p>
+                            <div class="spot-tags">
+                                <span class="tag">History</span>
+                                <span class="tag">Culture</span>
+                            </div>
+                            <button class="more-info-btn" onclick="showspotinfo('shuri')">
+                                See Details
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="spot-card">
+                        <div class="spot-image">
+                            <!-- Placeholder for Churaumi Aquarium, using SVG -->
+                            <img src="images/churaumi.jpg" alt="Churaumi Aquarium">
+                        </div>
+                        <div class="spot-content">
+                            <h3>
+                                Churaumi Aquarium
+                                <span>美ら海水族館</span>
+                            </h3>
+                            <p>
+                                One of the largest aquariums in the world, famous for its massive tank holding whale
+                                sharks.
+                            </p>
+                            <div class="spot-tags">
+                                <span class="tag">Nature</span>
+                                <span class="tag">Family</span>
+                            </div>
+                            <button class="more-info-btn" onclick="showspotinfo('churaumi')">
+                                See Details
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="spot-card">
+                        <div class="spot-image">
+                            <!-- Placeholder for American Village, using SVG -->
+                            <img src="images/american_village.jpg" alt="American Village">
+                        </div>
+                        <div class="spot-content">
+                            <h3>
+                                American Village
+                                <span>アメリカンビレッジ</span>
+                            </h3>
+                            <p>
+                                A large entertainment complex with an American atmosphere, featuring shops, restaurants,
+                                and a Ferris wheel.
+                            </p>
+                            <div class="spot-tags">
+                                <span class="tag">Shopping</span>
+                                <span class="tag">Entertainment</span>
+                            </div>
+                            <button class="more-info-btn" onclick="showspotinfo('american_village')">
+                                See Details
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>
